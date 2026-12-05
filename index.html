@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Python Package Install Commands — 20 Copy & Paste CMD Commands</title>
+<meta name="description" content="20 copy-ready Windows CMD commands to install Python, pip, NumPy, pandas, PyTorch, TensorFlow, Flask, Django and more. One-click copy, copy-all, and a downloadable .bat full-setup file." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ee;
+    --surface:#ffffff;
+    --surface-2:#efece3;
+    --ink:#17201a;
+    --ink-soft:#4b5a4f;
+    --line:#ddd8c9;
+    --accent:#0f6b3a;
+    --accent-ink:#ffffff;
+    --accent-soft:#e2f0e6;
+    --code-bg:#101812;
+    --code-ink:#b8f1c6;
+    --code-line:#243528;
+    --warn-bg:#fff6dd;
+    --warn-line:#e8d48a;
+    --warn-ink:#5c4a08;
+    --shadow:0 1px 2px rgba(20,30,20,.06),0 8px 24px rgba(20,30,20,.06);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e120f;
+      --surface:#161c17;
+      --surface-2:#1d261f;
+      --ink:#eef3ee;
+      --ink-soft:#a9b8ac;
+      --line:#2a352c;
+      --accent:#2fbf71;
+      --accent-ink:#06130b;
+      --accent-soft:#173524;
+      --code-bg:#090d0a;
+      --code-ink:#a9ecbc;
+      --code-line:#223026;
+      --warn-bg:#2a2410;
+      --warn-line:#5a4d1c;
+      --warn-ink:#f0d98a;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:38px 0 8px}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent-soft);color:var(--accent);
+    border:1px solid var(--line);
+    font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:6px 12px;border-radius:999px;
+  }
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  h1{
+    font-family:"Fraunces",Georgia,serif;font-weight:900;
+    font-size:clamp(32px,6vw,52px);line-height:1.04;letter-spacing:-.01em;
+    margin:16px 0 12px;max-width:16ch;
+  }
+  h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{font-size:17px;color:var(--ink-soft);max-width:62ch;margin:0 0 20px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    font:inherit;font-weight:600;font-size:14.5px;
+    padding:10px 16px;border-radius:10px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;
+    transition:transform .12s ease,background .12s ease,border-color .12s ease;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn svg{width:17px;height:17px;flex:none}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:16px}
+  .hero-stats b{color:var(--ink)}
+
+  /* ---------- How to use strip ---------- */
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 6px;
+  }
+  .step{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);
+  }
+  .step-num{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:12px;color:var(--accent);
+    background:var(--accent-soft);display:inline-block;padding:3px 8px;border-radius:6px;margin-bottom:8px;
+  }
+  .step h3{margin:0 0 4px;font-size:15px}
+  .step p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+  .step code{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--bg) 92%,transparent);
+    backdrop-filter:blur(8px);
+    padding:14px 0 10px;margin-top:18px;
+  }
+  .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  .search-box{flex:1 1 260px;position:relative}
+  .search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink-soft);pointer-events:none}
+  .search-box input{
+    width:100%;font:inherit;font-size:15px;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:11px 14px 11px 38px;min-height:44px;outline:none;
+  }
+  .search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{
+    appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
+    font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:38px;
+  }
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .count-line{font-size:13px;color:var(--ink-soft);margin:10px 2px 0}
+  .count-line b{color:var(--ink)}
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;
+  }
+  .card-top{display:flex;align-items:flex-start;gap:12px}
+  .num{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;
+    background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);
+    width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .card h2{font-size:17px;margin:0;line-height:1.25}
+  .card .use{font-size:13.5px;color:var(--ink-soft);margin:2px 0 0}
+  .tag{
+    margin-left:auto;flex:none;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    background:var(--accent-soft);color:var(--accent);padding:4px 8px;border-radius:6px;
+  }
+  .code-row{
+    display:flex;align-items:stretch;gap:0;background:var(--code-bg);
+    border:1px solid var(--code-line);border-radius:10px;overflow:hidden;margin-top:auto;
+  }
+  .code-row code{
+    font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    font-size:13px;color:var(--code-ink);
+    padding:12px 12px;overflow-x:auto;white-space:nowrap;flex:1;scrollbar-width:thin;
+    display:flex;align-items:center;
+  }
+  .copy-btn{
+    appearance:none;border:none;border-left:1px solid var(--code-line);
+    background:transparent;color:#d9f5df;font:inherit;font-size:13px;font-weight:700;
+    padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;
+  }
+  .copy-btn:hover{background:#1b2a1f}
+  .copy-btn svg{width:15px;height:15px}
+  .copy-btn.copied{color:#7be495}
+  .empty{
+    display:none;text-align:center;padding:36px 16px;color:var(--ink-soft);
+    border:1px dashed var(--line);border-radius:var(--radius);margin-top:14px;font-size:15px;
+  }
+  .empty.show{display:block}
+
+  /* ---------- Sections ---------- */
+  section.block{margin-top:44px}
+  section.block>h2{
+    font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:clamp(24px,4vw,32px);
+    margin:0 0 6px;line-height:1.15;
+  }
+  section.block>p.sub{color:var(--ink-soft);margin:0 0 18px;max-width:64ch;font-size:15.5px}
+  .panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);
+  }
+  .panel h3{margin:0 0 8px;font-size:16px}
+  .panel p{margin:0 0 10px;font-size:14.5px;color:var(--ink-soft)}
+  .panel p:last-child{margin-bottom:0}
+  .panel code,.panel li code{font-family:"JetBrains Mono",monospace;font-size:12.8px;background:var(--surface-2);padding:1px 6px;border-radius:5px;color:var(--ink)}
+  ol.deploy{margin:0;padding-left:20px;display:grid;gap:10px;font-size:14.5px;color:var(--ink-soft)}
+  ol.deploy b{color:var(--ink)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .warn{
+    background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);
+    border-radius:var(--radius);padding:14px 16px;font-size:14px;margin-top:14px;
+  }
+  .warn b{font-weight:700}
+  .big-code{
+    background:var(--code-bg);border:1px solid var(--code-line);border-radius:10px;
+    padding:14px 16px;overflow-x:auto;margin:12px 0;
+  }
+  .big-code code{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--code-ink);white-space:pre;background:transparent;padding:0;border-radius:0}
+  footer{
+    margin-top:48px;border-top:1px solid var(--line);padding-top:20px;
+    display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--ink-soft);
+  }
+  footer b{color:var(--ink)}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);
+    background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:600;
+    padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);
+    opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease;z-index:50;
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+    .hero{padding-top:26px}
+    .btn{flex:1 1 auto;justify-content:center}
+    .hero-actions .btn{flex:1 1 100%}
+    @media (min-width:480px){.hero-actions .btn{flex:1 1 40%}}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="hero-badge"><span class="dot"></span> Windows PC · CMD Ready</span>
+    <h1>20 Python install commands, <em>copy &amp; paste</em> into CMD</h1>
+    <p class="lead">Python khud, pip, NumPy, pandas, PyTorch, TensorFlow aur baaki roz-marra ke programming packages — har command aik click par copy ho jata hai. CMD kholo, paste karo, Enter dabao. Bas.</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="copyAllBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        Copy All 20 Commands
+      </button>
+      <button class="btn" id="downloadBatBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Download Full Setup (.bat)
+      </button>
+      <a class="btn" href="#vercel" style="text-decoration:none">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 22 20H2L12 3z"/></svg>
+        Deploy on Vercel — Steps
+      </a>
+    </div>
+    <div class="hero-stats">
+      <span><b>20</b> commands — <b>19</b> direct installs + <b>1</b> WSL2 setup (TensorFlow)</span>
+      <span><b>4</b> categories</span>
+      <span><b>Windows</b> CMD / Terminal</span>
+      <span>No signup · No software needed</span>
+    </div>
+  </header>
+
+  <!-- HOW TO USE -->
+  <div class="steps" aria-label="How to use">
+    <div class="step">
+      <span class="step-num">STEP 1</span>
+      <h3>CMD kholo</h3>
+      <p>Keyboard par <code>Win + R</code> dabao, <code>cmd</code> likho, Enter. Ya Start menu mein “Command Prompt” search karo.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">STEP 2</span>
+      <h3>Command copy karo</h3>
+      <p>Neeche kisi bhi card par <b>Copy</b> button dabao — command clipboard mein chala jayega.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">STEP 3</span>
+      <h3>CMD mein paste + Enter</h3>
+      <p>CMD mein right-click ya <code>Ctrl + V</code> se paste karo, Enter dabao. Install khud ho jayega.</p>
+    </div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" placeholder="Search package — numpy, flask, torch…" aria-label="Search packages" />
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All (20)</button>
+      <button class="chip" type="button" data-filter="setup" aria-pressed="false">Setup</button>
+      <button class="chip" type="button" data-filter="data" aria-pressed="false">Data Science &amp; AI</button>
+      <button class="chip" type="button" data-filter="web" aria-pressed="false">Web Development</button>
+      <button class="chip" type="button" data-filter="tools" aria-pressed="false">Tools &amp; Extras</button>
+    </div>
+    <p class="count-line" id="countLine">Showing <b>20</b> of 20 commands</p>
+  </div>
+
+  <!-- CARDS -->
+  <main>
+    <div class="grid" id="cardGrid"></div>
+    <div class="empty" id="emptyState">Koi package nahi mila. Search clear karke dobara try karo.</div>
+  </main>
+
+  <!-- FULL SETUP -->
+  <section class="block" id="full-setup">
+    <h2>Ek hi file se pura setup</h2>
+    <p class="sub">Bar bar paste nahi karna? Upar wala <b>Download Full Setup (.bat)</b> button aik <code style="font-family:'JetBrains Mono',monospace;font-size:.92em">install-all.bat</code> file banata hai. Us par double-click karo — 19 packages aik ke baad aik khud install ho jayenge. Sirf TensorFlow (No. 07) WSL2 wala step hai: wo Ubuntu laga dega, aur PC restart ke baad Ubuntu khol kar <code style="font-family:'JetBrains Mono',monospace;font-size:.92em">pip install tensorflow</code> chalana hoga.</p>
+    <div class="two-col">
+      <div class="panel">
+        <h3>.bat file kaise chalegi?</h3>
+        <ol class="deploy">
+          <li><b>Download</b> karo — file Downloads folder mein jayegi.</li>
+          <li><b>Double-click</b> karo — CMD khud khul jayega.</li>
+          <li><b>Wait karo</b> — har package line by line install hoga. Aakhir mein “All done” ayega.</li>
+          <li>Galti aaye to file par right-click → <b>Run as administrator</b>.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Pehle Python zaroor ho</h3>
+        <p>Command No. 1 (winget wala) pehle chalao — ye Python + pip dono install kar deta hai. Us ke baghair baaki <code>pip install</code> commands kaam nahi karengi.</p>
+        <p>Check karne ke liye CMD mein likho:</p>
+        <div class="big-code"><code>python --version
+pip --version</code></div>
+        <p>Version number aa jaye to sab ready hai.</p>
+      </div>
+    </div>
+    <div class="warn"><b>Note:</b> PyTorch bara package hai (1–2 GB+) — is par time lagega aur acha internet chahiye. TensorFlow (No. 07) Windows par seedha nahi chalta, is liye us ki command WSL2 Ubuntu lagati hai — PC restart ke baad Ubuntu khol kar wahan <b>pip install tensorflow</b> chalao. Baaki sab chhote hain, seconds mein ho jate hain.</div>
+  </section>
+
+  <!-- VERCEL -->
+  <section class="block" id="vercel">
+    <h2>Is page ko Vercel par deploy karna</h2>
+    <p class="sub">Ye page aik single static HTML file hai — Vercel par free deploy ho jati hai, koi build setting nahi chahiye.</p>
+    <div class="panel">
+      <ol class="deploy">
+        <li><b>GitHub par repo banao</b> — is page ki <code>index.html</code> file ko aik naye GitHub repository mein upload karo (file ka naam lazmi <code>index.html</code> rakho).</li>
+        <li><b>Vercel kholo</b> — <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a> par GitHub account se sign in karo.</li>
+        <li><b>New Project</b> — Dashboard mein “Add New → Project” dabao aur apna GitHub repo select karke <b>Import</b> karo.</li>
+        <li><b>Settings waise hi rehne do</b> — Framework Preset: <b>Other</b>, Build Command: khali, Output Directory: khali. Phir <b>Deploy</b> dabao.</li>
+        <li><b>Link ready</b> — 10–20 seconds mein Vercel tumhein live link de dega, jaise <code>your-project.vercel.app</code>. Wahi link sab ko share karo.</li>
+        <li><b>Update karna ho to</b> — GitHub repo mein <code>index.html</code> dobara upload kar do, Vercel khud dobara deploy kar dega.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <span>Developed by <b>Junaid</b> · The Geeks Guru</span>
+    <span>20 commands · Windows CMD · Copy, paste, Enter ✅</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var COMMANDS = [
+  { n:1,  name:"Python (with pip)", cat:"setup", catLabel:"Setup", use:"Sab se pehle ye. Python language + pip package manager dono install hote hain (Windows winget se).", cmd:"winget install Python.Python.3.12" },
+  { n:2,  name:"Upgrade pip", cat:"setup", catLabel:"Setup", use:"pip ko latest version par le jata hai taake aage wale installs error na dein.", cmd:"python -m pip install --upgrade pip" },
+  { n:3,  name:"Virtual Environment (venv helper)", cat:"setup", catLabel:"Setup", use:"Har project ke liye alag environment banane wala tool — packages aapas mein takrate nahi.", cmd:"pip install virtualenv" },
+  { n:4,  name:"NumPy", cat:"data", catLabel:"Data & AI", use:"Numbers, arrays aur fast maths ke liye — data science ki bunyaad.", cmd:"pip install numpy" },
+  { n:5,  name:"pandas", cat:"data", catLabel:"Data & AI", use:"Excel / CSV jaisi tables (DataFrames) ko parhna, saaf karna aur analyse karna.", cmd:"pip install pandas" },
+  { n:6,  name:"PyTorch", cat:"data", catLabel:"Data & AI", use:"Deep learning aur AI models banane ka mashhoor framework (Meta ka).", cmd:"pip install torch torchvision torchaudio" },
+  { n:7,  name:"TensorFlow (via WSL2)", cat:"data", catLabel:"Data & AI", use:"Google ka ML framework. Native Windows support khatam ho chuka hai — ye command pehle WSL2 Ubuntu lagata hai, phir Ubuntu terminal khol kar wahan pip install tensorflow chalana hai.", cmd:"wsl --install -d Ubuntu" },
+  { n:8,  name:"scikit-learn", cat:"data", catLabel:"Data & AI", use:"Ready-made machine learning: prediction, classification, clustering.", cmd:"pip install scikit-learn" },
+  { n:9,  name:"Matplotlib", cat:"data", catLabel:"Data & AI", use:"Data se charts, graphs aur plots banana.", cmd:"pip install matplotlib" },
+  { n:10, name:"OpenCV", cat:"data", catLabel:"Data & AI", use:"Images aur video par kaam — face detection, camera, image processing.", cmd:"pip install opencv-python" },
+  { n:11, name:"Jupyter Notebook", cat:"data", catLabel:"Data & AI", use:"Browser mein code likhna aur step-by-step chalana — students ke liye best.", cmd:"pip install notebook" },
+  { n:12, name:"Flask", cat:"web", catLabel:"Web Dev", use:"Chhoti, halki web apps aur APIs banane ka framework.", cmd:"pip install flask" },
+  { n:13, name:"Django", cat:"web", catLabel:"Web Dev", use:"Bari full websites ke liye complete framework — admin panel sath milta hai.", cmd:"pip install django" },
+  { n:14, name:"FastAPI + Uvicorn", cat:"web", catLabel:"Web Dev", use:"Tez modern APIs banane ke liye — Uvicorn us ka server hai, dono sath install hote hain.", cmd:"pip install fastapi uvicorn" },
+  { n:15, name:"Requests", cat:"web", catLabel:"Web Dev", use:"Websites aur APIs se data lena (HTTP requests) — sab se asaan tareeqa.", cmd:"pip install requests" },
+  { n:16, name:"Streamlit", cat:"web", catLabel:"Web Dev", use:"Python code ko seedha web app / dashboard mein badal deta hai, bina HTML ke.", cmd:"pip install streamlit" },
+  { n:17, name:"BeautifulSoup", cat:"tools", catLabel:"Tools", use:"Web pages ka HTML parhna — web scraping ke liye (requests ke sath use hota hai).", cmd:"pip install beautifulsoup4" },
+  { n:18, name:"Selenium", cat:"tools", catLabel:"Tools", use:"Browser ko code se chalana — automation aur testing ke liye.", cmd:"pip install selenium" },
+  { n:19, name:"Pillow", cat:"tools", catLabel:"Tools", use:"Images kholna, resize, crop aur save karna.", cmd:"pip install pillow" },
+  { n:20, name:"Pygame", cat:"tools", catLabel:"Tools", use:"Python mein 2D games banane ke liye — beginners ka pasandeeda.", cmd:"pip install pygame" }
+];
+
+var grid = document.getElementById('cardGrid');
+var toast = document.getElementById('toast');
+var toastTimer = null;
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+}
+
+function copyText(text, btn){
+  function done(){
+    showToast('Copied ✅ Ab CMD mein paste karo (Ctrl + V)');
+    if(btn){
+      var old = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = '✓ Copied';
+      setTimeout(function(){ btn.classList.remove('copied'); btn.innerHTML = old; }, 1600);
+    }
+  }
+  /* Synchronous first: legacy execCommand copy runs inside the click gesture
+     and returns immediately, so the handler never blocks. The async
+     clipboard API is only a fire-and-forget backup. */
+  var ok = false;
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch(e){ ok = false; }
+  if(!ok && navigator.clipboard && navigator.clipboard.writeText){
+    try { navigator.clipboard.writeText(text).catch(function(){}); ok = true; } catch(e){}
+  }
+  if(ok){ done(); }
+  else { showToast('Copy nahi hua — command select karke Ctrl + C dabao'); }
+}
+
+var copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+
+COMMANDS.forEach(function(c){
+  var card = document.createElement('article');
+  card.className = 'card';
+  card.setAttribute('data-cat', c.cat);
+  card.setAttribute('data-search', (c.name + ' ' + c.cmd + ' ' + c.use).toLowerCase());
+
+  var top = document.createElement('div');
+  top.className = 'card-top';
+  top.innerHTML = '<span class="num">' + String(c.n).padStart(2,'0') + '</span>' +
+    '<div><h2></h2><p class="use"></p></div>' +
+    '<span class="tag"></span>';
+  top.querySelector('h2').textContent = c.name;
+  top.querySelector('.use').textContent = c.use;
+  top.querySelector('.tag').textContent = c.catLabel;
+
+  var row = document.createElement('div');
+  row.className = 'code-row';
+  var code = document.createElement('code');
+  code.textContent = c.cmd;
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-btn';
+  btn.innerHTML = copyIcon + ' Copy';
+  btn.setAttribute('aria-label', 'Copy command for ' + c.name);
+  btn.addEventListener('click', function(){ copyText(c.cmd, btn); });
+  row.appendChild(code);
+  row.appendChild(btn);
+
+  card.appendChild(top);
+  card.appendChild(row);
+  grid.appendChild(card);
+});
+
+/* Filter + search */
+var activeFilter = 'all';
+var searchInput = document.getElementById('searchInput');
+var countLine = document.getElementById('countLine');
+var emptyState = document.getElementById('emptyState');
+
+function applyFilter(){
+  var q = searchInput.value.trim().toLowerCase();
+  var shown = 0;
+  var cards = grid.children;
+  for(var i = 0; i < cards.length; i++){
+    var card = cards[i];
+    var matchCat = (activeFilter === 'all' || card.getAttribute('data-cat') === activeFilter);
+    var matchQ = (!q || card.getAttribute('data-search').indexOf(q) !== -1);
+    var show = matchCat && matchQ;
+    card.style.display = show ? '' : 'none';
+    if(show) shown++;
+  }
+  countLine.innerHTML = 'Showing <b>' + shown + '</b> of 20 commands';
+  emptyState.classList.toggle('show', shown === 0);
+}
+searchInput.addEventListener('input', applyFilter);
+
+var chips = document.querySelectorAll('.chip');
+chips.forEach(function(chip){
+  chip.addEventListener('click', function(){
+    chips.forEach(function(ch){ ch.setAttribute('aria-pressed','false'); });
+    chip.setAttribute('aria-pressed','true');
+    activeFilter = chip.getAttribute('data-filter');
+    applyFilter();
+  });
+});
+
+/* Copy all */
+document.getElementById('copyAllBtn').addEventListener('click', function(){
+  var all = COMMANDS.map(function(c){ return c.cmd; }).join('\r\n');
+  copyText(all, null);
+  showToast('All 20 commands copied ✅ CMD mein aik sath paste kar sakte ho');
+});
+
+/* Download .bat */
+document.getElementById('downloadBatBtn').addEventListener('click', function(){
+  var lines = [
+    '@echo off',
+    'title Python Packages - Full Setup by Junaid',
+    'echo ============================================',
+    'echo  Installing 20 Python packages - please wait',
+    'echo ============================================',
+    'echo.'
+  ];
+  COMMANDS.forEach(function(c){
+    lines.push('echo [' + c.n + '/20] ' + c.name);
+    lines.push(c.cmd);
+    if(c.n === 7){
+      lines.push('echo NOTE: TensorFlow runs inside WSL2. After restart, open Ubuntu and run: pip install tensorflow');
+    }
+    lines.push('echo.');
+  });
+  lines.push('echo ============================================');
+  lines.push('echo  All done! Press any key to close.');
+  lines.push('echo ============================================');
+  lines.push('pause');
+  var blob = new Blob([lines.join('\r\n')], { type: 'text/plain' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'install-all.bat';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  showToast('install-all.bat download ho gaya ✅ Double-click karke chalao');
+});
+</script>
+</body>
+</html>
